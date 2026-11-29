@@ -69,7 +69,26 @@ function crearMensaje(contactoId, texto, enviado) {
 }
 
 export function ChatProvider({ children }) {
-  const [mensajes, setMensajes] = useState(mensajesIniciales)
+ const [mensajes, setMensajes] = useState(() => {
+  try {
+    const guardados = localStorage.getItem('tp-utn-mensajes')
+    const historial = guardados ? JSON.parse(guardados) : null
+
+    return Array.isArray(historial) ? historial : mensajesIniciales
+  } catch {
+    return mensajesIniciales
+  }
+})
+
+useEffect(() => {
+  try {
+    localStorage.setItem('tp-utn-mensajes', JSON.stringify(mensajes))
+  } catch (error) {
+    console.warn('No se pudo guardar el historial de mensajes.', error)
+  }
+}, [mensajes])
+
+
   const temporizadores = useRef(new Set())
 
   useEffect(() => {
