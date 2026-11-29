@@ -204,3 +204,47 @@
   outline: 2px solid #14624d;
   outline-offset: 2px;
 }
+
+.chat__volver-ficha {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .chat:has(> .chat__ficha) {
+    flex-direction: column;
+    flex-wrap: nowrap;
+  }
+
+  .chat:has(> .chat__ficha) > .chat__conversacion {
+    display: none;
+  }
+
+  .chat > .chat__ficha {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .principal__panel:has(.chat__ficha) > .principal__volver {
+    display: none;
+  }
+
+  .chat .chat__volver-ficha {
+    display: block;
+    min-height: 44px;
+    margin: auto 1rem 1rem;
+    padding: 0.5rem 1rem;
+    border: 0;
+    border-radius: 0.5rem;
+    background: #14624d;
+    color: #fff;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .chat .chat__volver-ficha:hover {
+    background: #0d4d3b;
+  }
+}

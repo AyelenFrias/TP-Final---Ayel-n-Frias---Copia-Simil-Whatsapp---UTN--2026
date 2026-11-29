@@ -40,7 +40,7 @@ export default function Chat({ contacto }) {
   }
 
   return (
-    <div className="chat">
+    <div className={mostrarFicha ? 'chat chat--ficha-abierta' : 'chat'}>
       <section
         className="chat__conversacion"
         aria-label={`Chat con ${contacto.name}`}
@@ -162,6 +162,13 @@ export default function Chat({ contacto }) {
               <dd>{contacto.email}</dd>
             </dl>
           </div>
+          <button
+            className="chat__volver-ficha"
+            type="button"
+            onClick={() => setMostrarFicha(false)}
+            >
+            <span aria-hidden="true">←</span> Volver a la conversación
+            </button>
         </aside>
       )}
     </div>
