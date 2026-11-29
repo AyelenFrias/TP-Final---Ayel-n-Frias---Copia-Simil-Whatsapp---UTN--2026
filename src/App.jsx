@@ -3,6 +3,7 @@ import Home from './Screens/Home/Home.jsx'
 import Login from './Screens/Login/Login.jsx'
 import Principal from './Screens/Principal/Principal.jsx'
 import { ChatProvider } from './Context/ChatContext.jsx'
+import NotFoundScreen from './Screens/NotFoundScreen/NotFoundScreen.jsx'
 
 export default function App() {
   return (
@@ -19,6 +20,7 @@ export default function App() {
             </ChatProvider>
           }
         />
+        <Route path="*" element={<NotFoundScreen />} />
       </Routes>
     </BrowserRouter>
   )

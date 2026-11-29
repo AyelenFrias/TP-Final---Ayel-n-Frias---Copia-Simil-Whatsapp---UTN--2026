@@ -4,6 +4,7 @@ import Chat from '../../Components/Chat/Chat.jsx'
 import { useChats } from '../../Context/ChatContext.jsx'
 import { contactos } from '../../Data/contactos.js'
 import './Principal.css'
+import NotFoundScreen from '../NotFoundScreen/NotFoundScreen.jsx'
 
 export default function Principal() {
   const { contactoId } = useParams()
@@ -15,7 +16,7 @@ export default function Principal() {
   const filtro = busqueda.trim().toLocaleLowerCase('es')
 
   const contacto = contactos.find((persona) => String(persona.id) === contactoId)
-  const mostrarPanelMovil = Boolean(contacto) || contactoId === 'perfil'
+ const mostrarPanelMovil = Boolean(contactoId)
   const rutaMensajes = ultimoContactoId
     ? `/chats/${ultimoContactoId}`
     : '/chats'
@@ -137,27 +138,29 @@ export default function Principal() {
           </ul>
         </aside>
 
-        <main className="principal__panel">
-          {contactoId === 'perfil' ? (
+                <main className="principal__panel">
+        {contactoId === 'perfil' ? (
             <>
-              <h1>Mi perfil</h1>
-              <p>Ayelén</p>
-              <p>ayelen@example.com</p>
+            <h1>Mi perfil</h1>
+            <p>Ayelén</p>
+            <p>ayelen@example.com</p>
             </>
-          ) : contacto ? (
+        ) : contacto ? (
             <Chat key={contacto.id} contacto={contacto} />
-          ) : (
+        ) : contactoId ? (
+            <NotFoundScreen />
+        ) : (
             <p className="principal__vacio">Aún no has seleccionado ningún chat.</p>
-          )}
+        )}
 
-          {mostrarPanelMovil && (
+        {mostrarPanelMovil && (
             <Link
-                className="principal__volver"
-                to={{ pathname: '/chats', search: searchParams.toString() }}
+            className="principal__volver"
+            to={{ pathname: '/chats', search: searchParams.toString() }}
             >
-                <span aria-hidden="true">←</span> Volver a contactos
+            <span aria-hidden="true">←</span> Volver a contactos
             </Link>
-            )}
+        )}
         </main>
       </div>
     </div>
