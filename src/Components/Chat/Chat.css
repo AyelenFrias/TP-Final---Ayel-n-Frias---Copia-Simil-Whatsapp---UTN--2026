@@ -209,6 +209,37 @@
   display: none;
 }
 
+.principal__panel > .chat {
+  height: 100%;
+  min-height: 0;
+  flex-wrap: nowrap;
+  overflow: hidden;
+}
+
+.chat__conversacion {
+  min-height: 0;
+}
+
+.chat__conversacion > .chat__encabezado,
+.chat__buscador,
+.chat__formulario {
+  flex-shrink: 0;
+}
+
+.chat__historial {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.chat__formulario {
+  margin-top: 0;
+}
+
+.chat__ficha {
+  overflow-y: auto;
+}
+
 @media (max-width: 640px) {
   .chat:has(> .chat__ficha) {
     flex-direction: column;

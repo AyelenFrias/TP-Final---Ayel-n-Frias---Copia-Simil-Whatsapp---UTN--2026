@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useChats } from '../../Context/ChatContext.jsx'
 import './Chat.css'
 
@@ -8,6 +8,7 @@ export default function Chat({ contacto }) {
   const [busqueda, setBusqueda] = useState('')
   const [borrador, setBorrador] = useState('')
   const { mensajes, enviarMensaje } = useChats()
+  const listaMensajesRef = useRef(null)
 
   const inicial = contacto.name.charAt(0).toUpperCase()
   const enLinea = contacto.id % 2 === 1
@@ -19,6 +20,15 @@ export default function Chat({ contacto }) {
       mensaje.contactoId === contacto.id &&
       mensaje.texto.toLocaleLowerCase('es').includes(filtro)
   )
+    const ultimoMensajeVisible = mensajesVisibles.at(-1)
+
+        useEffect(() => {
+        const lista = listaMensajesRef.current
+
+        if (lista && !filtro) {
+            lista.scrollTop = lista.scrollHeight
+        }
+        }, [ultimoMensajeVisible, filtro, mostrarFicha])
 
   function alternarBuscador() {
     if (mostrarBuscador) {
@@ -91,6 +101,7 @@ export default function Chat({ contacto }) {
           </div>
         )}
 
+        <div className="chat__historial" ref={listaMensajesRef}>
         {mensajesVisibles.length > 0 ? (
           <ul className="chat__mensajes">
             {mensajesVisibles.map((mensaje) => (
@@ -117,7 +128,8 @@ export default function Chat({ contacto }) {
             {filtro ? 'No se encontraron mensajes.' : 'Todavía no hay mensajes.'}
           </p>
         )}
-
+        </div>
+        
         <form className="chat__formulario" onSubmit={handleEnviar}>
           <textarea
             aria-label="Mensaje"
