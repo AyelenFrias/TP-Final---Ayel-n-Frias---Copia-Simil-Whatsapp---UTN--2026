@@ -1,0 +1,22 @@
+.search-field {
+  display: grid;
+  gap: 0.375rem;
+}
+
+.search-field input {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #64796f;
+  border-radius: 0.5rem;
+  background: #fff;
+  color: #163b30;
+  font: inherit;
+}
+
+.search-field input:focus-visible {
+  outline: 2px solid #14624d;
+  outline-offset: 2px;
+}

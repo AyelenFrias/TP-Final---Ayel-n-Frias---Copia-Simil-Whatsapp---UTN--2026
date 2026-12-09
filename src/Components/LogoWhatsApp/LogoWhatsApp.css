@@ -1,0 +1,5 @@
+.logo-whatsapp {
+  display: block;
+  width: var(--logo-size, 5rem);
+  height: var(--logo-size, 5rem);
+}

@@ -1,0 +1,29 @@
+.principal__contactos {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+  background: #fff;
+  border-right: 1px solid #b8ccc1;
+}
+
+.principal__contactos h2 {
+  margin: 1rem;
+}
+
+.principal__contactos ul {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  margin: 0;
+  padding: 0 0.5rem;
+  list-style: none;
+}
+
+.principal__buscador {
+  padding: 0 1rem 0.75rem;
+}
+
+.principal__buscador label {
+  font-weight: 600;
+}

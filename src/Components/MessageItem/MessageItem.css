@@ -1,0 +1,39 @@
+.chat__mensajes li {
+  justify-self: start;
+  max-width: 85%;
+  padding: 0.625rem 0.875rem;
+  border-radius: 0.75rem;
+  background: #fff;
+}
+
+.chat__mensajes li.chat__mensaje--enviado {
+  justify-self: end;
+  background: #dceee5;
+}
+
+.chat__mensajes p {
+  margin: 0;
+  white-space: pre-wrap;
+}
+
+.chat__mensajes time {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.75rem;
+  text-align: right;
+}
+
+.chat__meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: 0.25rem;
+}
+
+.chat__visto {
+  display: inline-flex;
+  align-items: center;
+  color: #00719b;
+  font-size: 0.875rem;
+  font-weight: 700;
+}

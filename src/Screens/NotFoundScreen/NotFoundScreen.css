@@ -29,7 +29,7 @@
   min-height: 100%;
 }
 
-@media (max-width: 640px) {
+@media (max-width: 900px) {
   .principal__panel > .not-found {
     flex: 1;
     min-height: 0;

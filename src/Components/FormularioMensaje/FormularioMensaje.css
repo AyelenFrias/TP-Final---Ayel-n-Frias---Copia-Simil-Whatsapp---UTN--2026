@@ -1,0 +1,40 @@
+.chat__formulario {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.chat__formulario textarea {
+  flex: 1;
+  min-width: 0;
+  padding: 0.625rem;
+  border: 1px solid #64796f;
+  border-radius: 0.5rem;
+  font: inherit;
+  resize: vertical;
+}
+
+.chat__formulario textarea:focus-visible {
+  outline: none;
+}
+
+.chat__formulario button {
+  padding: 0.625rem 0.875rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: #14624d;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+
+.chat__formulario button:hover:not(:disabled) {
+  background: #0d4d3b;
+}
+
+.chat__formulario button:disabled {
+  background: #dceee5;
+  color: #425c51;
+  cursor: default;
+}

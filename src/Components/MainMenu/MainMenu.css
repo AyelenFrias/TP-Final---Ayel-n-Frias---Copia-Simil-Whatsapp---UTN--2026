@@ -1,0 +1,35 @@
+.principal__menu {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0;
+  background: #dceee5;
+}
+
+.principal__menu a,
+.principal__menu button {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  flex-shrink: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #14624d;
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.principal__menu .principal__perfil {
+  margin-top: auto;
+}
+
+.principal__menu a:focus-visible,
+.principal__menu button:focus-visible {
+  outline: 2px solid #163b30;
+  outline-offset: 2px;
+}

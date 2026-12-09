@@ -44,6 +44,10 @@
   font-weight: 600;
 }
 
+.login__ayuda {
+  color: #b3261e;
+}
+
 .login__field input,
 .login__form button {
   width: 100%;

@@ -1,0 +1,7 @@
+.principal__vacio {
+  min-height: 100%;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  text-align: center;
+}

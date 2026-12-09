@@ -1,11 +1,14 @@
 import { useState } from 'react'
-import { useNavigate } from 'react-router'
+import { useLocation, useNavigate } from 'react-router'
+import { useAuth } from '../../Context/authContext.js'
 import './Login.css'
 
 export default function Login() {
   const [identificador, setIdentificador] = useState('')
   const [password, setPassword] = useState('')
   const navigate = useNavigate()
+  const location = useLocation()
+  const { iniciarSesion } = useAuth()
 
   const dato = identificador.trim()
   const correoValido = /^[^\s@]+@[^\s@.]+(?:\.[^\s@.]+)+$/.test(dato)
@@ -21,9 +24,16 @@ export default function Login() {
   function handleSubmit(event) {
     event.preventDefault()
 
-    if (puedeIngresar) {
-      navigate('/chats')
-    }
+    if (!puedeIngresar) return
+
+    iniciarSesion(dato)
+
+    const desde = location.state?.desde
+    const destino = desde
+      ? `${desde.pathname}${desde.search}${desde.hash ?? ''}`
+      : '/chats'
+
+    navigate(destino, { replace: true })
   }
 
   return (
@@ -59,7 +69,7 @@ export default function Login() {
               onChange={(event) => setPassword(event.target.value)}
               required
             />
-            <small id="password-regla">
+            <small className="login__ayuda" id="password-regla">
               Mínimo 8 caracteres. Empezá con una mayúscula e incluí al menos un número.
             </small>
           </div>

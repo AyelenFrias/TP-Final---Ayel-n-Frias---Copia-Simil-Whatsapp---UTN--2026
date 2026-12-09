@@ -11,6 +11,11 @@
   text-align: center;
 }
 
+.home__logo {
+  --logo-size: clamp(4rem, 12vw, 6rem);
+  color: #14624d;
+}
+
 .home h1 {
   margin: 0;
   font-size: clamp(2.5rem, 8vw, 5rem);

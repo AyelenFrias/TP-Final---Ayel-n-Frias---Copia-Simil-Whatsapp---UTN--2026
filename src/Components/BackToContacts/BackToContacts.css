@@ -1,0 +1,21 @@
+.principal__volver {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .principal__volver {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    gap: 0.5rem;
+    min-height: 44px;
+    margin-top: 0.75rem;
+    padding: 0.5rem;
+    border-radius: 0.5rem;
+    background: #14624d;
+    color: #fff;
+    font-weight: 600;
+    text-decoration: none;
+  }
+}
