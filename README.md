@@ -43,7 +43,7 @@ El bot reconoce las frases con o sin tildes y mayúsculas. Si un mensaje incluye
 - Envío de mensajes con hora y confirmación de lectura simulada.
 - Lista de chats ordenada por la actividad más reciente, con la hora y el texto del último mensaje.
 - Historial guardado en `localStorage` para recuperarlo al recargar en el mismo navegador.
-- Vista adaptable. En escritorio se muestran la lista y el chat juntos. Hasta 640 px, se muestran en pantallas separadas con enlaces para volver.
+- Vista adaptable. En escritorio se muestran la lista y el chat juntos. Hasta 900 px, se muestran en pantallas separadas con enlaces para volver.
 
 ## Tecnologías utilizadas
 
