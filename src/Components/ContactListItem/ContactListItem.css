@@ -27,10 +27,20 @@
   gap: 0.5rem;
 }
 
+.principal__resumen-fila strong {
+  flex: 1;
+  min-width: 0;
+}
+
 .principal__resumen-fila strong,
 .principal__previa {
   overflow: hidden;
   text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.principal__resumen time {
+  flex-shrink: 0;
   white-space: nowrap;
 }
 
